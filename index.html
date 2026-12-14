@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    
+    <nav class="navbar navbar-expand-lg bg-white border-bottom py-2 px-4 sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+                <div class="brand-icon d-flex align-items-center justify-content-center rounded-circle text-white">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <div>
+                    <h1 class="h5 mb-0 fw-bold text-dark">What's For Dinner</h1>
+                    <p class="mb-0 text-muted small-subtitle">Your daily meal inspiration</p>
+                </div>
+            </a>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn nav-icon-btn" title="Saved Recipes">
+                    <i class="fa-solid fa-bookmark"></i>
+                </button>
+                <button class="btn nav-icon-btn" title="History">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </button>
+                <button class="btn nav-icon-btn" title="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+                <div class="user-avatar rounded-circle d-flex align-items-center justify-content-center bg-dark text-white fw-bold">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <main class="container py-4">
+        <div class="recipe-card bg-white rounded-4 shadow-sm overflow-hidden mx-auto">
+            <div class="row g-0">
+                <div class="col-lg-5 position-relative recipe-image-col d-flex flex-column justify-content-between p-3">
+                    <img id="recipeImage" src="img/1.png" alt="Recipe Image" class="recipe-img">
+
+                    <div class="position-relative z-1">
+                        <div class="rating-badge bg-white rounded-pill px-3 py-1 d-inline-flex align-items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <span id="recipeRating" class="fw-bold text-dark">4.6</span>
+                            <span id="recipeReviews" class="text-muted small">(289 reviews)</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-card bg-white rounded-4 p-3 shadow-sm position-relative z-1 mt-auto">
+                        <div class="row text-center g-2">
+                            <div class="col-4">
+                                <i class="fa-solid fa-clock text-orange fs-5 mb-1"></i>
+                                <div class="text-muted stat-label">Prep Time</div>
+                                <div id="prepTime" class="fw-bold text-dark stat-value">20 min</div>
+                            </div>
+                            <div class="col-4 border-start border-end">
+                                <i class="fa-solid fa-fire-burner text-danger fs-5 mb-1"></i>
+                                <div class="text-muted stat-label">Cook Time</div>
+                                <div id="cookTime" class="fw-bold text-dark stat-value">30 min</div>
+                            </div>
+                            <div class="col-4">
+                                <i class="fa-solid fa-users text-primary fs-5 mb-1"></i>
+                                <div class="text-muted stat-label">Servings</div>
+                                <div id="servings" class="fw-bold text-dark stat-value">4 people</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div class="d-flex gap-2">
+                            <span id="recipeDifficulty" class="badge rounded-pill badge-easy px-3 py-2">Easy</span>
+                            <span id="recipeCategory" class="badge rounded-pill badge-category px-3 py-2">Asian</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn action-square-btn" title="Save Recipe">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button>
+                            <button class="btn action-square-btn" title="Share Recipe">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h2 id="recipeTitle" class="fw-bold text-dark mb-1">Vegetable Curry</h2>
+                    <p id="recipeDesc" class="text-muted mb-3">Hearty vegetarian curry with coconut milk</p>
+
+                    <div id="extendedWarning" class="warning-banner rounded-3 p-3 mb-3 d-flex align-items-center gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-danger fs-5"></i>
+                        <div>
+                            <div class="fw-bold text-danger small">Extended Preparation Time</div>
+                            <div class="text-danger-emphasis warning-subtext">This recipe requires more than 45 minutes to prepare. Plan accordingly!</div>
+                        </div>
+                    </div>
+
+                    <ul class="nav nav-tabs recipe-tabs mb-3" id="recipeTabs">
+                        <li class="nav-item">
+                            <button class="nav-link active" id="tab-ingredients" onclick="showTab('ingredients')">
+                                <i class="fa-solid fa-list-ul me-1"></i> Ingredients
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab-instructions" onclick="showTab('instructions')">
+                                <i class="fa-solid fa-book-open me-1"></i> Instructions
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab-nutrition" onclick="showTab('nutrition')">
+                                <i class="fa-solid fa-chart-pie me-1"></i> Nutrition
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab-tips" onclick="showTab('tips')">
+                                <i class="fa-solid fa-lightbulb me-1"></i> Chef's Tips
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div id="tabContent" class="tab-content-box rounded-3 p-3 mb-3 flex-grow-1">
+                    </div>
+
+                    <div class="d-flex justify-content-start mt-auto pt-3 border-top">
+                        <button id="nextRecipeBtn" class="btn btn-try-another px-4 py-2 rounded-3 fw-semibold text-white" onclick="nextRecipe()">
+                            <i class="fa-solid fa-arrows-rotate me-2"></i> Try Another Recipe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
